@@ -1,0 +1,11 @@
+{# error.html
+	エラーページ用テンプレート。status と detail を表示する。
+	本番では詳細の露出を制限することを検討してください。
+#}
+
+{% extends "base.html" %}
+{% block content %}
+<h2>エラー {{ status }}</h2>
+<p>{{ detail }}</p>
+<a href="/">トップに戻る</a>
+{% endblock %}

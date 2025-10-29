@@ -1,0 +1,11 @@
+/*
+ simple styles for the example Todo app
+ - keep minimal so it's easy to extend later
+*/
+body { font-family: Arial, Helvetica, sans-serif; margin: 20px; }
+header h1{ margin:0 0 20px 0; }
+.todo-form input { margin-right:8px; padding:6px; }
+.todo-list { list-style:none; padding:0; }
+.todo-list li { padding:8px; border-bottom:1px solid #ddd; }
+.todo-list li.done { background:#f0fdf0; text-decoration: line-through; }
+.actions { float:right; }

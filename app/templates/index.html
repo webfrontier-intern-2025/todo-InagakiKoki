@@ -1,0 +1,31 @@
+{# index.html
+   トップページのテンプレート:
+   - フォームで新規 Todo を作成
+   - todos をループして一覧表示。完了フラグが立っている場合は `done` クラスを付与
+#}
+
+{% extends "base.html" %}
+{% block content %}
+<form action="/create" method="post" class="todo-form">
+  <input name="title" placeholder="タイトル" required />
+  <input name="description" placeholder="説明" />
+  <button type="submit">追加</button>
+</form>
+
+<ul class="todo-list">
+  {% for t in todos %}
+  <li class="{% if t.completed %}done{% endif %}">
+    <strong>{{ t.title }}</strong><br/>
+    <small>{{ t.description }}</small>
+    <div class="actions">
+      <a href="/edit/{{ t.id }}">編集</a>
+      <form action="/delete/{{ t.id }}" method="post" style="display:inline;">
+        <button type="submit" onclick="return confirm('削除しますか？')">削除</button>
+      </form>
+    </div>
+  </li>
+  {% else %}
+  <li>登録されたTodoはありません</li>
+  {% endfor %}
+</ul>
+{% endblock %}

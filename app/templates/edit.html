@@ -1,0 +1,16 @@
+{# edit.html
+   単一 Todo の編集画面テンプレート
+   - フォームは POST で /edit/{id} に送信される
+   - checkbox の扱いはサーバ側で bool() によって処理される
+#}
+
+{% extends "base.html" %}
+{% block content %}
+<form action="/edit/{{ todo.id }}" method="post" class="todo-form">
+  <input name="title" value="{{ todo.title }}" required />
+  <input name="description" value="{{ todo.description or '' }}" />
+  <label><input type="checkbox" name="completed" value="1" {% if todo.completed %}checked{% endif %}/> 完了</label>
+  <button type="submit">更新</button>
+</form>
+<a href="/">一覧に戻る</a>
+{% endblock %}

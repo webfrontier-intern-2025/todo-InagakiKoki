@@ -1,0 +1,25 @@
+{#
+base.html
+---------
+全ページで共通して使用するレイアウト。
+- head で CSS を読み込み
+- body 内に各ページ固有の `content` ブロックを挿入する
+#}
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Todo App</h1>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
